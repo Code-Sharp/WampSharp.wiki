@@ -12,7 +12,7 @@ This will install the pre-release version of WampSharp.
 
 In your Program file, add the following code:
 
-<code lang="csharp">
+```csharp
 public interface ICalculator
 {
     [WampRpcMethod("http://example.com/simple/calc#add")]
@@ -44,7 +44,7 @@ class Program
         }
     }
 }
-</code>
+```
 
 Compile and run. Congratulations! you've just hosted your first WampSharp service!
 
