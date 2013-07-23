@@ -54,7 +54,8 @@ namespace MyNamespace
 }
 ```
 
-Compile and run. Congratulations! you've just hosted your first WampSharp service!
+Compile and run. 
+Congratulations! you've just hosted your first WampSharp service!
 
 Try it! enter this [autobahnjs demo client](http://autobahn.ws/static/file/autobahnjs.html) with a modern browser (for instance Firefox or Chrome). Open the web developer console (CTRL+Shift+I in Firefox and Chrome) - press the "Call Procedure" button - this calls your Add method with the parameters (23, 7).
 
