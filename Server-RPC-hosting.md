@@ -12,7 +12,7 @@ The ProcUri can be relative to base uri or absolute.
 
 ###Hosting RPC services
 
-Hosting RPC services is done using the DefaultWampHost's Host method. The method receives an instance of the service to host and a baseUri that methods will be relative to.
+Hosting RPC services is done using the DefaultWampHost's Host method. The method receives an instance of the service to host and a baseUri that methods ProcUri will be relative to.
 
 _Note_: the same instance of the service is used for all RPC clients.
 
