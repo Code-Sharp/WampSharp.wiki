@@ -100,6 +100,20 @@ After that, we can get a proxy to the server's topic:
 ```csharp
 ISubject<TopicEvent> subject =
     channel.GetSubject<TopicEvent>(@"http://example.com/simple");
+```
 
-subject.Subscribe(x => Console.WriteLine(x));
+Subscribe to it:
+```csharp
+IDisposable subscription =
+    subject.Subscribe(x => Console.WriteLine(x));
+```
+
+Publish events to it:
+```csharp
+subject.OnNext(new TopicEvent()
+                   {
+                       A = "Yo",
+                       B = "Cool",
+                       C = 3
+                   });
 ```
