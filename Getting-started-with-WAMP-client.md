@@ -1,0 +1,77 @@
+_**Note**: WampSharp is still in development, not stable yet_
+
+_**Note**: You need [NuGet](http://www.nuget.org) for this tutorial_
+
+###Before you begin
+Raise a WampHost such as in the [[Getting started tutorial|Getting started]].
+
+This tutorial will work against it.
+
+###Create a console application
+Create a new Console Application in Visual Studio.
+
+Open Package Manager Console (Tools -> Library Package Manager -> Package Manager Console) and enter the command
+<code>
+Install-Package WampSharp.Default -Pre
+</code>
+
+This will install the pre-release version of WampSharp.
+
+###Creating a channel factory
+
+In order to create a channel factory use DefaultWampChannelFactory's default constructor.
+
+````csharp
+DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
+```
+
+###Obtaining a channel
+
+A channel is an object that represents a WAMP session, and provides services for server communication.
+In order to obtain a channel, use the channel factory you've created earlier and call CreateChannel extension method:
+
+````csharp
+IWampChannel<JToken> channel =
+    channelFactory.CreateChannel("ws://localhost:9000/");
+```
+
+After obtaining a channel, we open it. This establishes a connection to the server and waits for the WELCOME message:
+
+```csharp
+channel.Open();
+// NOTE: async version is also available;
+// Task channelOpen = channel.OpenAsync();
+```
+
+### Consuming RPC methods
+In order to consume a WAMP RPC method, we first need to declare an interface representing our service contract:
+For instance
+
+```csharp
+public interface ICalculator
+{
+    [WampRpcMethod("http://example.com/simple/calc#add")]
+    int Add(int x, int y);
+}
+
+public interface IAsyncCalculator
+{
+    [WampRpcMethod("http://example.com/simple/calc#add")]
+    Task<int> Add(int x, int y);
+}
+```
+
+After that, we can use the channel to get a proxy to this interface, and call its method:
+```csharp
+ICalculator proxy = channel.GetRpcProxy<ICalculator>();
+int five = proxy.Add(2, 3);
+Console.WriteLine("2 + 3 = " + five);
+
+// Async version
+IAsyncCalculator asyncProxy = channel.GetRpcProxy<IAsyncCalculator>();
+Task<int> asyncFive = asyncProxy.Add(2, 3);
+Console.WriteLine("2 + 3 = " + asyncFive.Result);
+```
+
+### Consuming PubSub topics capabilities
+In order to use 
