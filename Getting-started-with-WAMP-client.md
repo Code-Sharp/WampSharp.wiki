@@ -118,7 +118,107 @@ subject.OnNext(new TopicEvent()
                    });
 ```
 
-And unsubscribe for it:
+And unsubscribe from it:
 ```csharp
 subscription.Dispose();
+```
+
+### A complete sample
+```code
+using System;
+using System.Reactive.Subjects;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using WampSharp.Rpc;
+
+namespace WampSharp.RpcClientSample
+{
+    public class Program
+    {
+        public class TopicEvent
+        {
+            [JsonProperty("a")]
+            public string A { get; set; }
+
+            [JsonProperty("b")]
+            public string B { get; set; }
+
+            [JsonProperty("c")]
+            public int C { get; set; }
+
+            public override string ToString()
+            {
+                return string.Format("A: {0}, B: {1}, C: {2}", A, B, C);
+            }
+        }
+
+        public interface ICalculator
+        {
+            [WampRpcMethod("http://example.com/simple/calc#add")]
+            int Add(int x, int y);
+        }
+
+        public interface IAsyncCalculator
+        {
+            [WampRpcMethod("http://example.com/simple/calc#add")]
+            Task<int> Add(int x, int y);
+        }
+
+        static void Main(string[] args)
+        {
+            DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
+
+            IWampChannel<JToken> channel =
+                channelFactory.CreateChannel("ws://localhost:9000/");
+
+            channel.Open();
+
+            // RPC Method Call
+            ICalculator proxy = channel.GetRpcProxy<ICalculator>();
+
+            int five = proxy.Add(2, 3);
+
+            Console.WriteLine("2 + 3 = " + five);
+
+            // Async version
+            IAsyncCalculator asyncProxy =
+                channel.GetRpcProxy<IAsyncCalculator>();
+
+            Task<int> asyncFive =
+                asyncProxy.Add(2, 3);
+
+            Console.WriteLine("2 + 3 = " + asyncFive.Result);
+
+
+            // PubSub subscription:
+            ISubject<TopicEvent> subject =
+                channel.GetSubject<TopicEvent>(@"http://example.com/simple");
+
+            IDisposable subscription =
+                subject.Subscribe(x => Console.WriteLine("Received " + x));
+
+            while (true)
+            {
+                Console.WriteLine("Enter publish or unsubsubscribe");
+                string line = Console.ReadLine();
+
+                switch (line)
+                {
+                    case "publish":
+                        subject.OnNext(new TopicEvent()
+                        {
+                            A = "Yo",
+                            B = "Cool",
+                            C = 3
+                        });
+                        break;
+                    case "unsubscribe":
+                        subscription.Dispose();
+                        break;
+                }
+            }
+        }
+    }
+}
 ```
