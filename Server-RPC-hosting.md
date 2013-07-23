@@ -16,6 +16,14 @@ Hosting RPC services is done using the DefaultWampHost's Host method. The method
 
 _Note_: the same instance of the service is used for all RPC clients.
 
-##Synchronous and Asynchronous services
+##Asynchronous services
 
 WampSharp supports both synchronous and asynchronous RPC services.
+
+In order to declare an asynchronous service, just declare a method that returns a Task<>. When the task is complete, its result will be sent to the client.
+
+##Error calls
+
+WampSharp allows to send CALLERROR to clients using the exception mechanism, just throw an exception (or set a Task's exception in asynchronous version) and a CALLERROR will be sent.
+
+In order to specify more details about the call error, throw a WampRpcCallException which allows you to specify more details, such as errorUri, error description an error details.
