@@ -1,3 +1,4 @@
+_**Note**: WampSharp is still in development, not stable yet_
 WampSharp contains a Pub/Sub mechanism.
 
 ### Declaring topics
