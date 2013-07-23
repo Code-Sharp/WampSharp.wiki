@@ -200,7 +200,7 @@ namespace WampSharp.RpcClientSample
 
             while (true)
             {
-                Console.WriteLine("Enter publish or unsubsubscribe");
+                Console.WriteLine("Enter publish or unsubscribe");
                 string line = Console.ReadLine();
 
                 switch (line)
