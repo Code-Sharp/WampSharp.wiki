@@ -54,9 +54,9 @@ namespace MyNamespace
 }
 ```
 
-Compile and run. 
+Compile and run. <br />
 Congratulations! you've just hosted your first WampSharp service!
 
-Try it! enter this [autobahnjs demo client](http://autobahn.ws/static/file/autobahnjs.html) with a modern browser (for instance Firefox or Chrome). Open the web developer console (CTRL+Shift+I in Firefox and Chrome) - press the "Call Procedure" button - this calls your Add method with the parameters (23, 7).
+Try it! enter this [autobahnjs demo client](http://autobahn.ws/static/file/autobahnjs.html) with a modern browser (Firefox or Chrome for instance). Open the web developer console (CTRL+Shift+I in Firefox and Chrome) - press the "Call Procedure" button - this calls your Add method with the parameters (23, 7).
 
 To test pub/sub open two tabs of the [autobahnjs demo client](http://autobahn.ws/static/file/autobahnjs.html) and open the web developer console in each tab. Now press "Publish Event" in one tab. Switch to the second tab. You should see a received event in the web developer console.
