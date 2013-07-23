@@ -21,7 +21,7 @@ This will install the pre-release version of WampSharp.
 
 In order to create a channel factory use DefaultWampChannelFactory's default constructor.
 
-````csharp
+```csharp
 DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
 ```
 
@@ -30,7 +30,7 @@ DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
 A channel is an object that represents a WAMP session, and provides services for server communication.
 In order to obtain a channel, use the channel factory you've created earlier and call CreateChannel extension method:
 
-````csharp
+```csharp
 IWampChannel<JToken> channel =
     channelFactory.CreateChannel("ws://localhost:9000/");
 ```
