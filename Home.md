@@ -2,6 +2,6 @@
 
 WampSharp is a .NET open source implementation of WAMP which allows you to write RPC services and Pub/Sub based application in a comfortable way.
 
-*[[Get Started!|Getting Started]]
-*[[RPC Server Hosting]]
-*[[PubSub Server Hosting]]
+* [[Get Started!|Getting Started]]
+* [[Server RPC Hosting]]
+* [[Server PubSub Hosting]]
