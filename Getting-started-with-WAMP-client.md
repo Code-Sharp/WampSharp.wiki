@@ -74,4 +74,19 @@ Console.WriteLine("2 + 3 = " + asyncFive.Result);
 ```
 
 ### Consuming PubSub topics capabilities
-In order to use 
+In order to use pub/sub capabilities, we call channel's GetSubject method: this method has a generic type parameter representing the type of the event published to the Subject. In addition, this method receives the uri of the topic we want to subscribe/publish to.
+
+We first create the event type:
+```csharp
+public class TopicEvent
+{
+    [JsonProperty("a")]
+    public string A { get; set; }
+
+    [JsonProperty("b")]
+    public string B { get; set; }
+
+    [JsonProperty("c")]
+    public int C { get; set; }    
+}
+```
