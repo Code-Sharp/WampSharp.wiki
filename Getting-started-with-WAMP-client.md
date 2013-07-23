@@ -87,6 +87,19 @@ public class TopicEvent
     public string B { get; set; }
 
     [JsonProperty("c")]
-    public int C { get; set; }    
+    public int C { get; set; }
+
+    public override string ToString()
+    {
+        return string.Format("A: {0}, B: {1}, C: {2}", A, B, C);
+    }
 }
+```
+
+After that, we can get a proxy to the server's topic:
+```csharp
+ISubject<TopicEvent> subject =
+    channel.GetSubject<TopicEvent>(@"http://example.com/simple");
+
+subject.Subscribe(x => Console.WriteLine(x));
 ```
