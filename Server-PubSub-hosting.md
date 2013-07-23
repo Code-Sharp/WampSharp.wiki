@@ -3,7 +3,7 @@ _**Note**: WampSharp is still in development, not stable yet_
 WampSharp contains a Pub/Sub mechanism.
 
 ### Declaring topics
-All WampSharp server-side topics are contained in a WampTopicContainer. This is a property of the DefaultWampHost.
+All WampSharp server-side topics are contained in a WampTopicContainer. This is a property of the DefaultWampHost (called TopicContainer).
 
 There are two types of topics:
 * Temporary topics - created automatically when a subscriber subscribes to them, deleted when no one is subscribed.
