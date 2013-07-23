@@ -117,3 +117,8 @@ subject.OnNext(new TopicEvent()
                        C = 3
                    });
 ```
+
+And unsubscribe for it:
+```csharp
+subscription.Dispose();
+```
