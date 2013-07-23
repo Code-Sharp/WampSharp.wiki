@@ -124,7 +124,7 @@ subscription.Dispose();
 ```
 
 ### A complete sample
-```code
+```csharp
 using System;
 using System.Reactive.Subjects;
 using System.Threading.Tasks;
