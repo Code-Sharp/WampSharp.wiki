@@ -130,9 +130,10 @@ using System.Reactive.Subjects;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using WampSharp;
 using WampSharp.Rpc;
 
-namespace WampSharp.RpcClientSample
+namespace ClientSample
 {
     public class Program
     {
