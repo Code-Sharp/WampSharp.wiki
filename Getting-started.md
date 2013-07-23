@@ -1,4 +1,5 @@
 _**Note**: WampSharp is still in development, not stable yet_
+
 _**Note**: You need [NuGet](http://www.nuget.org) for this tutorial_
 
 Create a new Console Application in Visual Studio.
@@ -13,34 +14,41 @@ This will install the pre-release version of WampSharp.
 In your Program file, add the following code:
 
 ```csharp
-public interface ICalculator
-{
-    [WampRpcMethod("http://example.com/simple/calc#add")]
-    int Add(int x, int y);
-}
+using System;
+using WampSharp;
+using WampSharp.Rpc;
 
-internal class Calculator : ICalculator
+namespace MyNamespace
 {
-    public int Add(int x, int y)
+    public interface ICalculator
     {
-        return x + y;
+        [WampRpcMethod("http://example.com/simple/calc#add")]
+        int Add(int x, int y);
     }
-}
 
-class Program
-{
-    public static void Main(string[] args)
+    internal class Calculator : ICalculator
     {
-        const string location = "ws://localhost:9000/";
-        using (IWampHost host = new DefaultWampHost(location))
+        public int Add(int x, int y)
         {
-            ICalculator instance = new Calculator();
-            host.HostService(instance);
+            return x + y;
+        }
+    }
+   
+    class Program
+    {
+        public static void Main(string[] args)
+        {
+            const string location = "ws://localhost:9000/";
+            using (IWampHost host = new DefaultWampHost(location))
+            {
+                ICalculator instance = new Calculator();
+                host.HostService(instance);
 
-            host.Open();
+                host.Open();
 
-            Console.WriteLine("Server is running on " + location);
-            Console.ReadLine();
+                Console.WriteLine("Server is running on " + location);
+                Console.ReadLine();
+            }
         }
     }
 }
