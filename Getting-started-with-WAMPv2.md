@@ -42,7 +42,8 @@ using (IWampHost host = new DefaultWampHost(location))
 
     Console.WriteLine("Server is running on " + location);
     Console.ReadLine();
-}```
+}
+```
 
 A WampHost hosts your WAMP application components. It consists of IWampRealms.
 
