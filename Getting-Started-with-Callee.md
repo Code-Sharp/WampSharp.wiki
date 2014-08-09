@@ -128,11 +128,6 @@ namespace MyNamespace
     {
         public static void Main(string[] args)
         {
-            const string location2 = "ws://127.0.0.1:8080/";
-            
-            DefaultWampHost host = new DefaultWampHost(location2);
-            host.Open();
-            
             const string location = "ws://127.0.0.1:8080/";
 
             DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
