@@ -167,38 +167,66 @@ In order to make it easier to implement this interface, two base classes are pro
 
 ```csharp
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using WampSharp.Core.Serialization;
 using WampSharp.V2;
+using WampSharp.V2.Client;
 using WampSharp.V2.Realm;
 using WampSharp.V2.Rpc;
 
 namespace MyNamespace
 {
-    public interface IArgumentsService
+    public class ArgLenOperation : SyncLocalRpcOperation
     {
-        [WampProcedure("com.arguments.ping")]
-        void Ping();
+        private readonly RpcParameter[] mParameters = new RpcParameter[0];
 
-        [WampProcedure("com.arguments.add2")]
-        int Add2(int a, int b);
-
-        [WampProcedure("com.arguments.stars")]
-        string Stars(string nick = "somebody", int stars = 0);
-    }
-
-    public class ArgumentsService : IArgumentsService
-    {
-        public void Ping()
+        public ArgLenOperation()
+            : base("com.arguments.arglen")
         {
         }
 
-        public int Add2(int a, int b)
+        protected override object InvokeSync<TMessage>(IWampRawRpcOperationCallback caller,
+                                                       IWampFormatter<TMessage> formatter, TMessage options,
+                                                       TMessage[] arguments,
+                                                       IDictionary<string, TMessage> argumentsKeywords,
+                                                       out IDictionary<string, object> outputs)
         {
-            return a + b;
+            outputs = null;
+
+            int argumentsLength = 0;
+
+            if (arguments != null)
+            {
+                argumentsLength = arguments.Length;
+            }
+
+            int argumentKeyWordsLength = 0;
+
+            if (argumentsKeywords != null)
+            {
+                argumentKeyWordsLength = argumentsKeywords.Count;
+            }
+
+            return new int[] { argumentsLength, argumentKeyWordsLength };
         }
 
-        public string Stars(string nick = "somebody", int stars = 0)
+        public override RpcParameter[] Parameters
         {
-            return string.Format("{0} starred {1}x", nick, stars);
+            get { return mParameters; }
+        }
+
+        public override bool HasResult
+        {
+            get { return true; }
+        }
+
+        public override CollectionResultTreatment CollectionResultTreatment
+        {
+            get
+            {
+                return CollectionResultTreatment.Multivalued;
+            }
         }
     }
 
@@ -210,17 +238,19 @@ namespace MyNamespace
 
             using (IWampHost host = new DefaultWampHost(location))
             {
-                IArgumentsService instance = new ArgumentsService();
+                ArgLenOperation operation = new ArgLenOperation();
 
                 IWampHostedRealm realm = host.RealmContainer.GetRealmByName("realm1");
 
-                realm.Services.RegisterCallee(instance);
+                realm.RpcCatalog.Register(operation);
 
                 host.Open();
 
                 Console.WriteLine("Server is running on " + location);
                 Console.ReadLine();
             }
+
+            Console.ReadLine();
         }
     }
 }
