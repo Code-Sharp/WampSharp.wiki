@@ -72,7 +72,9 @@ namespace MyNamespace
 
                 IWampHostedRealm realm = host.RealmContainer.GetRealmByName("realm1");
 
-                realm.Services.RegisterCallee(instance);
+                Task registrationTask = realm.Services.RegisterCallee(instance);
+                // await registrationTask;
+                registrationTask.Wait();
 
                 host.Open();
 
@@ -143,7 +145,9 @@ namespace MyNamespace
 
             IWampRealmProxy realm = channel.RealmProxy;
 
-            realm.Services.RegisterCallee(instance);
+            Task registrationTask = realm.Services.RegisterCallee(instance);
+            // await registrationTask;
+            registrationTask.Wait();
 
             Console.ReadLine();
         }
