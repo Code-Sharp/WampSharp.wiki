@@ -122,7 +122,7 @@ public class Add2Operation : SyncLocalRpcOperation
             new RpcParameter(name: "y", type: typeof (int), position: 1)
         };
 
-    public Add2Operation(string procedure)
+    public Add2Operation()
         : base("com.arguments.add2")
     {
     }
