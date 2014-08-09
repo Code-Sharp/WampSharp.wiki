@@ -78,6 +78,6 @@ A WampChannel represents a session to a WAMPv2 router. It contains a property na
 See the following tutorials for getting started with a WAMPv2 role:
 
 * [[Getting Started with Callee]]
-* [[Getting Started with Callee]]
+* [[Getting Started with Caller]]
 * [[Getting Started with Subscriber]]
 * [[Getting Started with Publisher]]
