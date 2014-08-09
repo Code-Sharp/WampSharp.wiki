@@ -345,7 +345,9 @@ namespace MyNamespace
 
             Dictionary<string, object> dummyOptions = new Dictionary<string, object>();
 
-            realm.RpcCatalog.Register(operation, dummyOptions);
+            Task registrationTask = realm.RpcCatalog.Register(operation, dummyOptions);
+            // await registrationTask;
+            registrationTask.Wait();
 
             Console.ReadLine();
         }
