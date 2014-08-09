@@ -6,7 +6,7 @@ Create a new Console Application in Visual Studio.
 
 Add WampSharp MyGet feed to packages sources:
 Go to Tools -> Options -> Package Manager -> Pacakges Sources
-Click on the **+** button and add a NuGet feed. Enter in its Name "WampSharp preview feed" and in ins Source "https://www.myget.org/F/wampsharp/".
+Click on the **+** button and add a NuGet feed. Enter in its Name "WampSharp preview feed" and in its Source "https://www.myget.org/F/wampsharp/".
 
 Create a new Console Application.
 Install WampSharp: 
