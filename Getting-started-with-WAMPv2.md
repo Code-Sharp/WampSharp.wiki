@@ -37,7 +37,9 @@ const string location = "ws://127.0.0.1:8080/";
 using (IWampHost host = new DefaultWampHost(location))
 {
     IWampHostedRealm realm = host.RealmContainer.GetRealmByName("realm1");
-    // ...
+
+    // Host WAMP application components
+
     host.Open();
 
     Console.WriteLine("Server is running on " + location);
@@ -64,7 +66,7 @@ IWampChannel channel = channelFactory.CreateJsonChannel(location, "realm1");
 
 IWampRealmProxy realmProxy = channel.RealmProxy;
 
-// ...
+// Host WAMP application components
 
 await channel.Open();
 ```
