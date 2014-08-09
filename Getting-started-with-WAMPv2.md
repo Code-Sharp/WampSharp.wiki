@@ -66,9 +66,10 @@ IWampChannel channel = channelFactory.CreateJsonChannel(location, "realm1");
 
 IWampRealmProxy realmProxy = channel.RealmProxy;
 
+await channel.Open();
+
 // Host WAMP application components
 
-await channel.Open();
 ```
 
 A WampChannel represents a session to a WAMPv2 router. It contains a property named RealmProxy which is a IWampRealmProxy, that is a proxy to the router's remote realm.
