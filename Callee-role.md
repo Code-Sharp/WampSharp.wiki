@@ -13,7 +13,7 @@ public interface IArgumentsService
     string Stars(string nick = "somebody", int stars = 0);
 }
 ```
-* Async method support. A method returning a task Task<> will be awaited. Example:
+* Async method support. A method returning a Task<> will be awaited. Example:
 ```csharp
 public class SlowSquareService
 {
