@@ -57,3 +57,113 @@ public class MultivaluedResultService
 }
 ```
 * Exception support: throw a WampException/WampRpcRuntimeException in order to send a ERROR message.
+
+### Raw callee
+
+Raw callee gives lower-level api for callee.
+
+In order to use it, derive from IWampRpcOperation. A IWampFormatter is passed to your methods in order to allow you to deserialize the method parameters. Example:
+
+```csharp
+public class Add2Operation : IWampRpcOperation
+{
+    public string Procedure
+    {
+        get
+        {
+            return "com.arguments.add2";
+        }
+    }
+
+    public void Invoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage details)
+    {
+        Dictionary<string, object> dummyDetails = new Dictionary<string, object>();
+
+        caller.Error(WampObjectFormatter.Value, dummyDetails, "wamp.error.runtime_error",
+                     new object[] {"Expected parameters"});
+    }
+
+    public void Invoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage details,
+                                 TMessage[] arguments)
+    {
+        InnerInvoke(caller, formatter, arguments);
+    }
+
+    public void Invoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage details,
+                                 TMessage[] arguments, TMessage argumentsKeywords)
+    {
+        InnerInvoke(caller, formatter, arguments);
+    }
+
+    private static void InnerInvoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter,
+                                              TMessage[] arguments)
+    {
+        int x = formatter.Deserialize<int>(arguments[0]);
+        int y = formatter.Deserialize<int>(arguments[1]);
+        int result = x + y;
+
+        Dictionary<string, object> dummyDetails = new Dictionary<string, object>();
+
+        caller.Result(WampObjectFormatter.Value, dummyDetails, new object[] {result});
+    }
+}
+```
+
+Since this is kind of hard, WampSharp defines some base-classes that make this easier, called SyncLocalRpcOperation and AsyncLocalRpcOperation.
+
+In these classes, we define the parameters we expect and let WampSharp deserialize them for us.
+Example:
+```csharp
+public class Add2Operation : SyncLocalRpcOperation
+{
+    private readonly RpcParameter[] mParameters = new RpcParameter[]
+        {
+            new RpcParameter(name: "x", type: typeof (int), position: 0),
+            new RpcParameter(name: "y", type: typeof (int), position: 1)
+        };
+
+    public Add2Operation(string procedure)
+        : base("com.arguments.add2")
+    {
+    }
+
+    public override RpcParameter[] Parameters
+    {
+        get
+        {
+            return mParameters;
+        }
+    }
+
+    public override bool HasResult
+    {
+        get
+        {
+            return true;
+        }
+    }
+
+    public override CollectionResultTreatment CollectionResultTreatment
+    {
+        get
+        {
+            return CollectionResultTreatment.SingleValue;
+        }
+    }
+
+    protected override object InvokeSync<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage options,
+                                                   TMessage[] arguments, IDictionary<string, TMessage> argumentsKeywords, out IDictionary<string, object> outputs)
+    {
+        object[] parameters = UnpackParameters(formatter, arguments, argumentsKeywords);
+        
+        int x = (int) parameters[0];
+        int y = (int) parameters[1];
+
+        outputs = null;
+
+        return (x + y);
+    }
+}
+```
+
+This handles lookup for parameters named x and y (or positioned at 0, 1), and handles exception throw if not both present.
