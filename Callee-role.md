@@ -167,3 +167,5 @@ public class Add2Operation : SyncLocalRpcOperation
 ```
 
 This handles lookup for parameters named x and y (or positioned at 0, 1), and handles exception throw if not both present.
+Note that you can return an array and return CollectionResultTreatment.Multivalued from CollectionResultTreatment if you want to return an array with more than one item as the ARGUMENTS of the YIELD/RESULT message.
+Note that you can also set outputs to a dictionary with keywords arguments parameters that will be sent as ARGUMENTSKWS of the YIELD/RETURN message.
