@@ -27,10 +27,10 @@ _Under construction_
 
 ##### Roles
 
-* [[Callee Role|Callee]]
-* [[Caller]]
-* [[Subscriber]]
-* [[Publisher]]
+* [[Callee|Callee Role]]
+* [[Caller|Caller Role]]
+* [[Subscriber|Subscriber Role]]
+* [[Publisher|Publisher Role]]
 
 ##### Extension points
 
