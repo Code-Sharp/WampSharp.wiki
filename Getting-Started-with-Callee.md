@@ -150,3 +150,145 @@ namespace MyNamespace
     }
 }
 ```
+
+#### Raw callee
+
+Although reflection based callee is the simplest method to register callee procedures, it is limited to C# features.
+
+WampSharp provides a lower level api that allows to deal with rpc operations as they're sent/received, which is called Raw callee.
+
+Actually, the reflection based callee api is built above the Raw callee api.
+
+In order to use the raw callee api, create a class that implements the IWampRpcOperation interface, and register it using Register method of RpcOperationCatalog property of IWampRealm/IWampRealmProxy interfaces.
+
+In order to make it easier to implement this interface, two base classes are provided, named SyncLocalRpcOperation and AsyncLocalRpcOperation.
+
+##### Router sample
+
+```csharp
+using System;
+using WampSharp.V2;
+using WampSharp.V2.Realm;
+using WampSharp.V2.Rpc;
+
+namespace MyNamespace
+{
+    public interface IArgumentsService
+    {
+        [WampProcedure("com.arguments.ping")]
+        void Ping();
+
+        [WampProcedure("com.arguments.add2")]
+        int Add2(int a, int b);
+
+        [WampProcedure("com.arguments.stars")]
+        string Stars(string nick = "somebody", int stars = 0);
+    }
+
+    public class ArgumentsService : IArgumentsService
+    {
+        public void Ping()
+        {
+        }
+
+        public int Add2(int a, int b)
+        {
+            return a + b;
+        }
+
+        public string Stars(string nick = "somebody", int stars = 0)
+        {
+            return string.Format("{0} starred {1}x", nick, stars);
+        }
+    }
+
+    internal class Program
+    {
+        public static void Main(string[] args)
+        {
+            const string location = "ws://127.0.0.1:8080/";
+
+            using (IWampHost host = new DefaultWampHost(location))
+            {
+                IArgumentsService instance = new ArgumentsService();
+
+                IWampHostedRealm realm = host.RealmContainer.GetRealmByName("realm1");
+
+                realm.Services.RegisterCallee(instance);
+
+                host.Open();
+
+                Console.WriteLine("Server is running on " + location);
+                Console.ReadLine();
+            }
+        }
+    }
+}
+```
+
+##### Client sample
+ 
+```csharp
+using System;
+using System.Threading.Tasks;
+using WampSharp.V2;
+using WampSharp.V2.Client;
+using WampSharp.V2.Rpc;
+
+namespace MyNamespace
+{
+    public interface IArgumentsService
+    {
+        [WampProcedure("com.arguments.ping")]
+        void Ping();
+
+        [WampProcedure("com.arguments.add2")]
+        int Add2(int a, int b);
+
+        [WampProcedure("com.arguments.stars")]
+        string Stars(string nick = "somebody", int stars = 0);
+    }
+
+    public class ArgumentsService : IArgumentsService
+    {
+        public void Ping()
+        {
+        }
+
+        public int Add2(int a, int b)
+        {
+            return a + b;
+        }
+
+        public string Stars(string nick = "somebody", int stars = 0)
+        {
+            return string.Format("{0} starred {1}x", nick, stars);
+        }
+    }
+
+    internal class Program
+    {
+        public static void Main(string[] args)
+        {
+            const string location = "ws://127.0.0.1:8080/";
+
+            DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
+
+            IWampChannel channel = channelFactory.CreateJsonChannel(location, "realm1");
+
+            Task openTask = channel.Open();
+
+            // await openTask;
+            openTask.Wait();
+
+            IArgumentsService instance = new ArgumentsService();
+
+            IWampRealmProxy realm = channel.RealmProxy;
+
+            realm.Services.RegisterCallee(instance);
+
+            Console.ReadLine();
+        }
+    }
+}
+```
