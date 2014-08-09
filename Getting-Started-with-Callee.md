@@ -354,3 +354,7 @@ namespace MyNamespace
     }
 }
 ```
+
+#### See also
+
+* [[Callee role]] for more information about WampSharp callee implementation.
