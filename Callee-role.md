@@ -56,3 +56,4 @@ public class MultivaluedResultService
     }
 }
 ```
+* Exception support: throw a WampException/WampRpcRuntimeException in order to send a ERROR message.
