@@ -4,7 +4,7 @@ _**Note**: You need [NuGet](http://www.nuget.org) for this tutorial_
 
 #### Before you start
 
-See [[Getting started with a WAMPv2]] and create a WampChannel/WampHost your calleee will be registered to.
+See [[Getting started with WAMPv2]] and create a WampChannel/WampHost your calleee will be registered to.
 
 
 ### About Callee role
