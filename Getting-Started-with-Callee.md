@@ -249,8 +249,6 @@ namespace MyNamespace
                 Console.WriteLine("Server is running on " + location);
                 Console.ReadLine();
             }
-
-            Console.ReadLine();
         }
     }
 }
