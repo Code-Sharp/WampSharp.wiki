@@ -20,7 +20,7 @@ Install-Package WampSharp.Default -Pre
 
 Now WampSharp is installed on your project.
 
-== About realms ==
+### About realms
 
 WAMPv2 protocol consists of the idea of realms. A WAMP realm, can be thought as a domain, where uris are mapped to procedures/topics.
 
@@ -28,7 +28,7 @@ WampSharp WAMPv2 api is based on the realm idea. In the following sections we de
 
 Other tutorials describe how to consume WAMP roles from realm api.
 
-=== Getting started with a WAMPv2 Router ===
+#### Getting started with a WAMPv2 Router
 
 In order to Add WAMPv2 router capabilities to your application, create a WampHost:
 
@@ -50,7 +50,7 @@ IWampRealm is an interface that represents a WAMPv2 realm.
 
 The realms are accessible from the WampHost's RealmContainer property. 
 
-=== Getting started with a WAMPv2 Client ===
+#### Getting started with a WAMPv2 Client
 
 In order to connect to a router's realm, create a WampChannel that connects to the realm.
 
@@ -70,7 +70,7 @@ await channel.Open();
 
 A WampChannel represents a session to a WAMPv2 router. It contains a property named RealmProxy which is a IWampRealmProxy, that is a proxy to the router's remote realm.
 
-== More tutorials ==
+### More tutorials
 
 See the following tutorials for getting started with a WAMPv2 role:
 
