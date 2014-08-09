@@ -2,7 +2,7 @@
 
 As demonstrated in the [[Getting Started with Callee]] page, reflection base callee allows you to register classes instances with method decorated with a [WampProcedure] attribute as remote procedure operation to a WAMP realm.
 
-Both placing attributes on a class method and placing attributes on an interface implemented by the class is supported.
+Both placing attributes on a class method and placing attributes on an interface implemented by the class are supported.
 
 The following features are supported:
 * Default parameter values: a method can have default value parameters. These will be used in case the user sends only part of the method's parameters. Example:
