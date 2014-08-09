@@ -26,5 +26,3 @@ See the following tutorials for getting started:
 * [[Getting Started with Callee]]
 * [[Getting Started with Subscriber]]
 * [[Getting Started with Publisher]]
-
-[[Category:WAMPv2]]
