@@ -17,7 +17,7 @@ WampSharp supports two methods for consuming the caller role.
 The Callee proxy is the easiest way to call rpc methods of a WAMP router.
 
 In order to use it, create an interface having methods decorated with [WampProcedure] attribute.
-Then create a proxy to a callee the GetCalleeProxy method of the Services property  
+Then create a proxy to a callee using the GetCalleeProxy method of the Services property  
 of the IWampRealm/IWampRealmProxy instance.
 
 ##### Router sample
