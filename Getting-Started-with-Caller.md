@@ -6,7 +6,7 @@ _**Note**: You need [NuGet](http://www.nuget.org) for this tutorial_
 
 See [[Getting started with WAMPv2]] and create a WampChannel/WampHost your caller will use.
 
-### About Callee role
+### About Caller role
 
 WAMPv2 defines a Caller role, that is a role that can call a remote procedure call registered by a [[Callee|Getting started with Callee]] (using the CALL messages). The caller can receive a response with a result or an error from the router  (using the RESULT/ERROR message).
 
