@@ -65,6 +65,12 @@ Raw callee gives lower-level api for callee.
 In order to use it, derive from IWampRpcOperation. A IWampFormatter is passed to your methods in order to allow you to deserialize the method parameters. Example:
 
 ```csharp
+using System.Collections.Generic;
+using WampSharp.Core.Serialization;
+using WampSharp.V2.Core;
+using WampSharp.V2.Core.Contracts;
+using WampSharp.V2.Rpc;
+
 public class Add2Operation : IWampRpcOperation
 {
     public string Procedure
@@ -75,36 +81,36 @@ public class Add2Operation : IWampRpcOperation
         }
     }
 
-    public void Invoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage details)
+    public void Invoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details)
     {
         Dictionary<string, object> dummyDetails = new Dictionary<string, object>();
 
         caller.Error(WampObjectFormatter.Value, dummyDetails, "wamp.error.runtime_error",
-                     new object[] {"Expected parameters"});
+                     new object[] { "Expected parameters" });
     }
 
-    public void Invoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage details,
+    public void Invoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details,
                                  TMessage[] arguments)
     {
         InnerInvoke(caller, formatter, arguments);
     }
 
-    public void Invoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage details,
-                                 TMessage[] arguments, TMessage argumentsKeywords)
+    public void Invoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details,
+                                 TMessage[] arguments, IDictionary<string, TMessage> argumentsKeywords)
     {
         InnerInvoke(caller, formatter, arguments);
     }
 
-    private static void InnerInvoke<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter,
+    private static void InnerInvoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter,
                                               TMessage[] arguments)
     {
         int x = formatter.Deserialize<int>(arguments[0]);
         int y = formatter.Deserialize<int>(arguments[1]);
         int result = x + y;
 
-        Dictionary<string, object> dummyDetails = new Dictionary<string, object>();
+        YieldOptions dummyDetails = new YieldOptions();
 
-        caller.Result(WampObjectFormatter.Value, dummyDetails, new object[] {result});
+        caller.Result(WampObjectFormatter.Value, dummyDetails, new object[] { result });
     }
 }
 ```
@@ -151,8 +157,12 @@ public class Add2Operation : SyncLocalRpcOperation
         }
     }
 
-    protected override object InvokeSync<TMessage>(IWampRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, TMessage options,
-                                                   TMessage[] arguments, IDictionary<string, TMessage> argumentsKeywords, out IDictionary<string, object> outputs)
+        protected override object InvokeSync<TMessage>(IWampRouterRawRpcOperationCallback caller,
+                                                       IWampFormatter<TMessage> formatter,
+                                                       InvocationDetails details,
+                                                       TMessage[] arguments,
+                                                       IDictionary<string, TMessage> argumentsKeywords,
+                                                       out IDictionary<string, object> outputs)
     {
         object[] parameters = UnpackParameters(formatter, arguments, argumentsKeywords);
         
