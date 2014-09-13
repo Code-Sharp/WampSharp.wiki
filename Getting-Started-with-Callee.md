@@ -352,7 +352,8 @@ namespace MyNamespace
             Console.ReadLine();
         }
     }
-}```
+}
+```
 
 #### See also
 
