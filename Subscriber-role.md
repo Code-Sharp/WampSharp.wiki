@@ -41,41 +41,35 @@ namespace MyNamespace
                                   var arguments =
                                       x.Arguments.Select(argument => argument.Deserialize<int>()).ToArray();
 
-                                  var argumentsKeywords =
-                                      x.ArgumentsKeywords.Deserialize<Topic2ArgumentKeywords>();
+                                  string c =
+                                      x.ArgumentsKeywords["c"].Deserialize<string>();
+
+                                  DPropertyClass d =
+                                      x.ArgumentsKeywords["d"].Deserialize<DPropertyClass>();
+
 
                                   return new
                                       {
                                           arguments,
-                                          argumentsKeywords
+                                          argumentsKeywords = new
+                                              {
+                                                  c,
+                                                  d
+                                              }
                                       };
                               });
 
             IDisposable disposable =
                 topic.Subscribe(x =>
-                    {
-                        Console.WriteLine("Got event: args: [{0}], kwargs: {{ {1} }}",
-                                          string.Join(", ", x.arguments),
-                                          x.argumentsKeywords);
-                    });
+                {
+                    Console.WriteLine("Got event: args: [{0}], kwargs: {{ {1} }}",
+                                      string.Join(", ", x.arguments),
+                                      x.argumentsKeywords);
+                });
 
             Console.ReadLine();
 
             disposable.Dispose();
-        }
-    }
-
-    public class Topic2ArgumentKeywords
-    {
-        [JsonProperty("c")]
-        public string C { get; set; }
-
-        [JsonProperty("d")]
-        public DPropertyClass D { get; set; }
-
-        public override string ToString()
-        {
-            return string.Format("C: {0}, D: {{ {1} }}", C, D);
         }
     }
 
@@ -89,7 +83,7 @@ namespace MyNamespace
 
         public override string ToString()
         {
-            return string.Format("Counter: {0}, Foo: [{1}]", Counter, string.Join(", ", Foo));
+            return string.Format("counter: {0}, foo: [{1}]", Counter, string.Join(", ", Foo));
         }
     }
 }
