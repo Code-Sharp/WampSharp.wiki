@@ -190,8 +190,9 @@ namespace MyNamespace
         {
         }
 
-        protected override object InvokeSync<TMessage>(IWampRawRpcOperationCallback caller,
-                                                       IWampFormatter<TMessage> formatter, TMessage options,
+        protected override object InvokeSync<TMessage>(IWampRouterRawRpcOperationCallback caller,
+                                                       IWampFormatter<TMessage> formatter,
+                                                       InvocationDetails details,
                                                        TMessage[] arguments,
                                                        IDictionary<string, TMessage> argumentsKeywords,
                                                        out IDictionary<string, object> outputs)
@@ -267,6 +268,7 @@ using System.Threading.Tasks;
 using WampSharp.Core.Serialization;
 using WampSharp.V2;
 using WampSharp.V2.Client;
+using WampSharp.V2.Core.Contracts;
 using WampSharp.V2.Rpc;
 
 namespace MyNamespace
@@ -280,8 +282,9 @@ namespace MyNamespace
         {
         }
 
-        protected override object InvokeSync<TMessage>(IWampRawRpcOperationCallback caller,
-                                                       IWampFormatter<TMessage> formatter, TMessage options,
+        protected override object InvokeSync<TMessage>(IWampRouterRawRpcOperationCallback caller,
+                                                       IWampFormatter<TMessage> formatter,
+                                                       InvocationDetails details,
                                                        TMessage[] arguments,
                                                        IDictionary<string, TMessage> argumentsKeywords,
                                                        out IDictionary<string, object> outputs)
@@ -302,7 +305,7 @@ namespace MyNamespace
                 argumentKeyWordsLength = argumentsKeywords.Count;
             }
 
-            return new int[] { argumentsLength, argumentKeyWordsLength };
+            return new int[] {argumentsLength, argumentKeyWordsLength};
         }
 
         public override RpcParameter[] Parameters
@@ -317,10 +320,7 @@ namespace MyNamespace
 
         public override CollectionResultTreatment CollectionResultTreatment
         {
-            get
-            {
-                return CollectionResultTreatment.Multivalued;
-            }
+            get { return CollectionResultTreatment.Multivalued; }
         }
     }
 
@@ -352,8 +352,7 @@ namespace MyNamespace
             Console.ReadLine();
         }
     }
-}
-```
+}```
 
 #### See also
 
