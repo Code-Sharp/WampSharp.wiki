@@ -305,7 +305,7 @@ namespace MyNamespace
                 argumentKeyWordsLength = argumentsKeywords.Count;
             }
 
-            return new int[] {argumentsLength, argumentKeyWordsLength};
+            return new int[] { argumentsLength, argumentKeyWordsLength };
         }
 
         public override RpcParameter[] Parameters
@@ -343,9 +343,9 @@ namespace MyNamespace
 
             IWampRealmProxy realm = channel.RealmProxy;
 
-            Dictionary<string, object> dummyOptions = new Dictionary<string, object>();
+            RegisterOptions registerOptions = new RegisterOptions();
 
-            Task registrationTask = realm.RpcCatalog.Register(operation, dummyOptions);
+            Task registrationTask = realm.RpcCatalog.Register(operation, registerOptions);
             // await registrationTask;
             registrationTask.Wait();
 
