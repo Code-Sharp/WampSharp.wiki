@@ -92,3 +92,90 @@ string[] splitted = proxy.SplitName("Homer Simpson");
 ```
 
 * Exception support: catch a WampException in order to treat a ERROR message.
+
+### Raw api
+
+The callee proxy is the easiest way to consume WAMP caller capabilities, but it is limited to C# features. In some cases you might want to handle a RESULT/YIELD message differently. For these cases, the Raw callback api exists.
+
+In order to use raw callback api from a WampSharp client, create a class implementing IWampClientRawRpcOperationCallback. This class will be notified when a result arrives.
+Then create a new instance of your class, and access RpcCatalog property of WampChannel's RealmProxy, then call Invoke of your desired method with desired parameters. 
+
+Client sample code:
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using WampSharp.Core.Serialization;
+using WampSharp.V2;
+using WampSharp.V2.Client;
+using WampSharp.V2.Core.Contracts;
+using WampSharp.V2.Rpc;
+
+namespace MyNamespace
+{
+    internal class Program
+    {
+        public static void Main(string[] args)
+        {
+            const string serverAddress = "ws://127.0.0.1:8080/ws";
+
+            DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
+            IWampChannel channel = factory.CreateJsonChannel(serverAddress, "realm1");
+
+            Task openTask = channel.Open();
+
+            openTask.Wait(5000);
+
+            IWampRealmProxy realmProxy = channel.RealmProxy;
+
+            realmProxy.RpcCatalog.Invoke
+                (new MyCallback(),
+                 new CallOptions(),
+                 "com.myapp.add_complex",
+                 new object[] {2, 3, 4, 5});
+
+            Console.ReadLine();
+        }
+    }
+
+    public class MyCallback : IWampClientRawRpcOperationCallback
+    {
+        public void Result<TMessage>(IWampFormatter<TMessage> formatter, ResultDetails details)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Result<TMessage>(IWampFormatter<TMessage> formatter, ResultDetails details, TMessage[] arguments)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Result<TMessage>(IWampFormatter<TMessage> formatter,
+                                     ResultDetails details,
+                                     TMessage[] arguments,
+                                     IDictionary<string, TMessage> argumentsKeywords)
+        {
+            int c = formatter.Deserialize<int>(argumentsKeywords["c"]);
+            int ci = formatter.Deserialize<int>(argumentsKeywords["ci"]);
+
+            Console.WriteLine("Got result: " + new {c, ci});
+        }
+
+        public void Error<TMessage>(IWampFormatter<TMessage> formatter, TMessage details, string error)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Error<TMessage>(IWampFormatter<TMessage> formatter, TMessage details, string error, TMessage[] arguments)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Error<TMessage>(IWampFormatter<TMessage> formatter, TMessage details, string error, TMessage[] arguments,
+                                    TMessage argumentsKeywords)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
+```
