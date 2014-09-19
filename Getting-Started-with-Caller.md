@@ -164,10 +164,6 @@ namespace MyNamespace
 }
 ```
 
-#### Raw callback
-
-TBD
-
 #### See also
 
 * [[Caller role]] for more information about WampSharp caller implementation.
