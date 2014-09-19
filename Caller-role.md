@@ -100,6 +100,8 @@ The callee proxy is the easiest way to consume WAMP caller capabilities, but it 
 In order to use raw callback api from a WampSharp client, create a class implementing IWampClientRawRpcOperationCallback. This class will be notified when a result arrives.
 Then create a new instance of your class, and access RpcCatalog property of WampChannel's RealmProxy, then call Invoke of your desired method with desired parameters. 
 
+The IWampClientRawRpcOperationCallback methods receive a IWampFormatter so you can deserialize the message parameters yourself.
+
 Client sample code:
 ```csharp
 using System;
