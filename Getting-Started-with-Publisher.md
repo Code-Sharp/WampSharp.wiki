@@ -71,7 +71,7 @@ namespace MyNamespace
                     {
                         Console.WriteLine(ex);
                     }
-                }, ex =>{});
+                });
 
             Console.ReadLine();
         }
@@ -135,17 +135,13 @@ namespace MyNamespace
                     {
                         Console.WriteLine(ex);
                     }
-                }, ex =>{});
+                });
 
             Console.ReadLine();
         }
     }
 }
 ```
-
-#### Raw subscriber
-
-TBD
 
 #### See also
 
