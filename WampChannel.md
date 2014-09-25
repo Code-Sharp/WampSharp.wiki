@@ -37,3 +37,33 @@ IWampChannel channel =
 
 Task openTask = channel.Open();            
 ```
+
+##DefaultWampChannelFactory
+
+Since the common case is to use a WebSocket4Net connection with MessagePack or Json binding, there exists the DefaultWampChannelFactory class.
+
+It has overloads that allow you obtain a WampChannel in a easier way:
+
+Obtaining a Json channel:
+```csharp
+const string serverAddress = "http://127.0.0.1:8080/wampsharp";
+
+DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
+
+IWampChannel channel = 
+    factory.CreateJsonChannel(serverAddress, "realm1");
+
+Task openTask = channel.Open();            
+```
+
+Obtaining a Msgpack channel:
+```csharp
+const string serverAddress = "http://127.0.0.1:8080/wampsharp";
+
+DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
+
+IWampChannel channel = 
+    factory.CreateMsgpackChannel(serverAddress, "realm1");
+
+Task openTask = channel.Open();            
+```
