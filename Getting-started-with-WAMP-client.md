@@ -130,8 +130,8 @@ using System.Reactive.Subjects;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using WampSharp;
-using WampSharp.Rpc;
+using WampSharp.V1;
+using WampSharp.V1.Rpc;
 
 namespace ClientSample
 {
@@ -171,7 +171,7 @@ namespace ClientSample
             DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
 
             IWampChannel<JToken> channel =
-                channelFactory.CreateChannel("ws://localhost:9000/");
+                channelFactory.CreateChannel("ws://127.0.0.1:9000/");
 
             channel.Open();
 
