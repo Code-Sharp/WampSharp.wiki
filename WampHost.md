@@ -28,7 +28,28 @@ host.RegisterTransport(new SignalRTransport(serverAddress),
 host.Open();
 ```
 
-After that consume the roles your in interested in as described in one of getting started tutorials:
+Combining multiple transports:
+
+```csharp
+const string fleckAddress = "ws://127.0.0.1:8080/ws";
+const string signalRAddress = "http://127.0.0.1:9090/signalR";
+
+WampHost host = new WampHost();
+
+JTokenBinding jsonBinding = new JTokenJsonBinding();
+JTokenMsgpackBinding msgpackBinding = new JTokenMsgpackBinding();
+
+host.RegisterTransport(new FleckWebSocketTransport(fleckAddress),
+                       jsonBinding,
+                       msgpackBinding);
+
+host.RegisterTransport(new SignalRTransport(signalRAddress),
+                       jsonBinding);
+
+host.Open();
+```
+
+After that, you consume the roles your in interested in as described in the getting started tutorials:
 * [[Getting Started with Callee]]
 * [[Getting Started with Caller]]
 * [[Getting Started with Subscriber]]
@@ -38,7 +59,9 @@ After that consume the roles your in interested in as described in one of gettin
 
 Since the most common usage of WampSharp is with Fleck and Json/Msgpack support, there exists a class named DefaultWampHost which instantiates a WampHost with FleckWebSocketTransport and JTokenJsonBinding, JTokenMsgpackBinding.
 
-In order to use it, provide only the server address in the class's constructor:
+In order to use it, provide only the server address in the class's constructor.
+
+Example:
 
 ```csharp
 const string serverAddress = "http://127.0.0.1:8080/ws";
