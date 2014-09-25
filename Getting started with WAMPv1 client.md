@@ -32,7 +32,7 @@ In order to obtain a channel, use the channel factory you've created earlier and
 
 ```csharp
 IWampChannel<JToken> channel =
-    channelFactory.CreateChannel("ws://localhost:9000/");
+    channelFactory.CreateChannel("ws://127.0.0.1:9000/");
 ```
 
 After obtaining a channel, we open it. This establishes a connection to the server and waits for the WELCOME message:
