@@ -15,8 +15,8 @@ In your Program file, add the following code:
 
 ```csharp
 using System;
-using WampSharp;
-using WampSharp.Rpc;
+using WampSharp.V1;
+using WampSharp.V1.Rpc;
 
 namespace MyNamespace
 {
@@ -33,7 +33,7 @@ namespace MyNamespace
             return x + y;
         }
     }
-   
+
     class Program
     {
         public static void Main(string[] args)
