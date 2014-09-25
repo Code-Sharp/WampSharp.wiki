@@ -18,7 +18,7 @@ host.Open();
 
 For example: Initialization of a WampHost with SignalRTransport and Json binding support:
 ```csharp
-const string serverAddress = "ws://127.0.0.1:8080/ws";
+const string serverAddress = "http://127.0.0.1:8080/wampsharp";
 
 WampHost host = new WampHost();
 
