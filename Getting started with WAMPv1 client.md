@@ -3,7 +3,7 @@ _**Note**: WampSharp is still in development, not stable yet_
 _**Note**: You need [NuGet](http://www.nuget.org) for this tutorial_
 
 ###Before you begin
-Raise up a WampHost such as in the [[Getting started tutorial|Getting started]].
+Raise up a WampHost such as in the [[Getting started tutorial|Getting started with WAMPv1]].
 
 This tutorial will work against it.
 
