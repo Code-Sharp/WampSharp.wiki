@@ -200,10 +200,6 @@ namespace MyNamespace
         {
             const string serverAddress = "ws://127.0.0.1:8080/ws";
 
-            DefaultWampHost host = new DefaultWampHost(serverAddress);
-
-            host.Open();
-
             DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
 
             IWampChannel channel = 
