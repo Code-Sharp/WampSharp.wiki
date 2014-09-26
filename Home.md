@@ -1,4 +1,4 @@
-[WAMP (The Web Application Messaging Protocol)](http://www.wamp.ws) is an WebSocket subprotocol, that defines messaging patterns of RPC and PubSub.
+[WAMP (The Web Application Messaging Protocol)](http://wamp.ws) is an WebSocket subprotocol, that defines messaging patterns of RPC and PubSub.
 
 WampSharp is a .NET open source implementation of WAMP which allows you to write RPC services and Pub/Sub based application in a comfortable way.
 
