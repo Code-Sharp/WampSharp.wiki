@@ -190,7 +190,7 @@ namespace MyNamespace
         {
         }
 
-        protected override object InvokeSync<TMessage>(IWampRouterRawRpcOperationCallback caller,
+        protected override object InvokeSync<TMessage>(IWampRawRpcOperationRouterCallback caller,
                                                        IWampFormatter<TMessage> formatter,
                                                        InvocationDetails details,
                                                        TMessage[] arguments,
@@ -282,7 +282,7 @@ namespace MyNamespace
         {
         }
 
-        protected override object InvokeSync<TMessage>(IWampRouterRawRpcOperationCallback caller,
+        protected override object InvokeSync<TMessage>(IWampRawRpcOperationRouterCallback caller,
                                                        IWampFormatter<TMessage> formatter,
                                                        InvocationDetails details,
                                                        TMessage[] arguments,
