@@ -81,7 +81,7 @@ public class Add2Operation : IWampRpcOperation
         }
     }
 
-    public void Invoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details)
+    public void Invoke<TMessage>(IWampRawRpcOperationRouterCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details)
     {
         Dictionary<string, object> dummyDetails = new Dictionary<string, object>();
 
@@ -89,19 +89,19 @@ public class Add2Operation : IWampRpcOperation
                      new object[] { "Expected parameters" });
     }
 
-    public void Invoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details,
+    public void Invoke<TMessage>(IWampRawRpcOperationRouterCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details,
                                  TMessage[] arguments)
     {
         InnerInvoke(caller, formatter, arguments);
     }
 
-    public void Invoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details,
+    public void Invoke<TMessage>(IWampRawRpcOperationRouterCallback caller, IWampFormatter<TMessage> formatter, InvocationDetails details,
                                  TMessage[] arguments, IDictionary<string, TMessage> argumentsKeywords)
     {
         InnerInvoke(caller, formatter, arguments);
     }
 
-    private static void InnerInvoke<TMessage>(IWampRouterRawRpcOperationCallback caller, IWampFormatter<TMessage> formatter,
+    private static void InnerInvoke<TMessage>(IWampRawRpcOperationRouterCallback caller, IWampFormatter<TMessage> formatter,
                                               TMessage[] arguments)
     {
         int x = formatter.Deserialize<int>(arguments[0]);
@@ -157,7 +157,7 @@ public class Add2Operation : SyncLocalRpcOperation
         }
     }
 
-        protected override object InvokeSync<TMessage>(IWampRouterRawRpcOperationCallback caller,
+        protected override object InvokeSync<TMessage>(IWampRawRpcOperationRouterCallback caller,
                                                        IWampFormatter<TMessage> formatter,
                                                        InvocationDetails details,
                                                        TMessage[] arguments,
