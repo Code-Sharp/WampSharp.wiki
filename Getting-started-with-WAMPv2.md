@@ -4,15 +4,10 @@ _**Note**: You need [NuGet](http://www.nuget.org) for this tutorial_
 
 Create a new Console Application in Visual Studio.
 
-Add WampSharp MyGet feed to packages sources:
-Go to Tools -> Options -> Package Manager -> Pacakges Sources
-Click on the **+** button and add a NuGet feed. Enter in its Name "WampSharp preview feed" and in its Source "https://www.myget.org/F/wampsharp/".
-
-Create a new Console Application.
 Install WampSharp: 
 
 Go to Tools -> NuGet Package Manager -> Package Manager Console. 
-Choose in the Package Manager Console in the Package Source "WampSharp preview feed".
+
 Enter in the Package Manager Console
 <code>
 Install-Package WampSharp.Default -Pre
