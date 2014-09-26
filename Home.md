@@ -15,6 +15,7 @@ WampSharp is a .NET open source implementation of WAMP which allows you to write
 
 * [[WampHost]]
 * [[WampChannel]]
+* [[Notes for WAMPv1 users]]
 
 ##### Roles
 
