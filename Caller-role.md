@@ -93,6 +93,45 @@ string[] splitted = proxy.SplitName("Homer Simpson");
 
 * Exception support: catch a WampException in order to treat a ERROR message.
 
+### Progressive calls
+
+In order to use progressive calls as a Caller, declare in your callee service a [WampProcedure] method having a [WampProgressiveCall] attribute and a IProgress&lt;T&gt; as the last parameter.
+> Note that the method return type should be Task&lt;T&gt; where this is the same T as in the IProgress&lt;T&gt; of the last parameter.
+ 
+Example:
+
+```csharp
+public interface ILongOpService
+{
+    [WampProcedure("com.myapp.longop")]
+    [WampProgressiveResultProcedure]
+    Task<int> LongOp(int n, IProgress<int> progress);
+}
+```
+
+Then obtain the proxy and call it:
+```csharp
+public async Task Run()
+{
+    DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
+
+    IWampChannel channel = factory.CreateJsonChannel("ws://localhost:8080/ws", "realm1");
+
+    await channel.Open();
+    
+    ILongOpService proxy = channel.RealmProxy.Services.GetCalleeProxy<ILongOpService>();
+
+    Progress<int> progress = 
+        new Progress<int>(i => Console.WriteLine("Got progress " + i));
+
+    int result = await proxy.LongOp(10, progress);
+
+    Console.WriteLine("Got result " + result);
+}
+```
+
+>Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/progress) AutobahnJS sample
+
 ### Raw api
 
 The callee proxy is the easiest way to consume WAMP caller capabilities, but it is limited to C# features. In some cases you might want to handle a RESULT/YIELD message differently. For these cases, the Raw callback api exists.
