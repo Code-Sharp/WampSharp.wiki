@@ -212,7 +212,7 @@ namespace MyNamespace
             IWampTopicProxy topicProxy = 
                 channel.RealmProxy.TopicContainer.GetTopicByUri("com.myapp.topic1");
 
-            Task<IDisposable> subscribeTask = 
+            Task<IAsyncDisposable> subscribeTask = 
                 topicProxy.Subscribe(new MySubscriber(), new SubscribeOptions());
 
             Console.ReadLine();
