@@ -132,6 +132,42 @@ public async Task Run()
 
 >Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/progress) AutobahnJS sample
 
+### Caller identification
+
+Callee proxy sample:
+
+According to WAMP2 specification, a Caller can request to disclose its identification (by specifying disclose_me = true on call request).
+
+Specifying this is possible when obtaining callee proxy.
+
+```csharp
+public async Task Run()
+{
+    DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
+
+    IWampChannel channel =
+        factory.CreateJsonChannel("ws://localhost:8080/ws", "realm1");
+
+    await channel.Open();
+
+    var callOptions = new CallOptions()
+    {
+        DiscloseMe = true
+    };
+
+    ISquareService proxy =
+        channel.RealmProxy.Services.GetCalleeProxy<ISquareService>
+        (new CachedCalleeProxyInterceptor(new CalleeProxyInterceptor(callOptions)));
+
+    await proxy.Square(-2);
+    await proxy.Square(0);
+    await proxy.Square(2);
+}
+
+```
+
+> Note: The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/options) AutobahnJS sample
+
 ### Raw api
 
 The callee proxy is the easiest way to consume WAMP caller capabilities, but it is limited to C# features. In some cases you might want to handle a RESULT/YIELD message differently. For these cases, the Raw callback api exists.
