@@ -119,6 +119,88 @@ public async Task Run()
 
 >Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/progress) AutobahnJS sample
 
+## Caller identification
+
+It is possible to get caller identification details. According to WAMP2 specification, a Callee can request to get caller identification details (by specifying disclose_caller = true on registration), and a Caller can request to disclose its identification (by specifying disclose_me = true on call request).
+
+Specifying these is possible on callee registration and when obtaining callee proxy:
+
+Callee registration example:
+
+```csharp
+public async Task Run()
+{
+    DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
+
+    IWampChannel channel = 
+        factory.CreateJsonChannel("ws://localhost:8080/ws", "realm1");
+
+    await channel.Open();
+
+    SquareService service = new SquareService();
+
+    var registerOptions =
+        new RegisterOptions
+        {
+            DiscloseCaller = true
+        };
+
+    IAsyncDisposable disposable =
+        await channel.RealmProxy.Services.RegisterCallee(service,
+            new CalleeRegistrationInterceptor(registerOptions));
+}
+```
+
+In order to obtain these details as a Callee (using reflection api), access WampInvocationContext.Current.
+
+Sample:
+
+```csharp
+public class SquareService
+{
+    [WampProcedure("com.myapp.square")]
+    public int Square(int n)
+    {
+        InvocationDetails details = 
+            WampInvocationContext.Current.InvocationDetails;
+
+        Console.WriteLine("Someone is calling me: " + details.Caller);
+
+        return n*n;
+    }
+}
+
+```
+
+> Note: The samples are based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/options) AutobahnJS sample
+
+### WampInvocationContext
+
+WampInvocationContext allows you to get the invocation details provided with the current invocation. It currently contains the caller identification (if present) and whether the caller requested a progressive call. 
+Example:
+
+```csharp
+public class LongOpService : ILongOpService
+{
+    public async Task<int> LongOp(int n, IProgress<int> progress)
+    {
+        InvocationDetails details = 
+            WampInvocationContext.Current.InvocationDetails;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (details.ReceiveProgress == true)
+            {
+                progress.Report(i);                    
+            }
+
+            await Task.Delay(100);
+        }
+
+        return n;
+    }
+}
+```
 
 ### Raw callee
 
