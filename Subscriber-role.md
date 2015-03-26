@@ -88,3 +88,25 @@ namespace MyNamespace
     }
 }
 ```
+
+### WampEventContext
+
+You can use in attribute based pub/sub subscribers WampEventContext.Current in order to get details about the current received event:
+
+```csharp
+public class MySubscriber
+{
+    [WampTopic("com.myapp.topic1")]
+    public void OnTopic1(int counter)
+    {
+        WampEventContext context = WampEventContext.Current;
+
+        Console.WriteLine("Got event, publication ID {0}, publisher {1}: {2}",
+            context.PublicationId,
+            context.EventDetails.Publisher,
+            counter);
+    }
+}
+```
+
+>Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/pubsub/options) AutobahnJS sample.
