@@ -30,6 +30,10 @@ public class SlowSquareService
         return x * x;
     }
 }
+
+
+>Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/slowsquare) AutobahnJS sample
+
 ```
 * Out/ref parameters: For synchronous methods, out/ref parameters are supported. Note: this is not supported for asynchronous methods. Example:
 ```csharp
@@ -42,6 +46,9 @@ public class ComplexResultService
         ci = ai + bi;
     }
 }
+
+>Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/complex) AutobahnJS sample
+
 ```
 * Multi-valued results: in order to return an multivalued array in the RESULT/YIELD WAMPv2 message, return an array from a rpc method and place above it a [return: WampResult(CollectionResultTreatment.Multivalued)] attribute. Example:
 ```csharp
@@ -57,6 +64,62 @@ public class MultivaluedResultService
 }
 ```
 * Exception support: throw a WampException/WampRpcRuntimeException in order to send a ERROR message.
+
+### Progressive callee
+
+In order to use progressive calls as a Callee, create a service with that implements an interface with the same kind of signature. In order to report progress, call the progress Report method. Example:
+
+```csharp
+public class LongOpService : ILongOpService
+{
+    public async Task<int> LongOp(int n, IProgress<int> progress)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            progress.Report(i);
+            await Task.Delay(100);
+        }
+
+        return n;
+    }
+}
+```
+
+> Note: you can put the attributes on the method itself instead of implementing an interface, i.e:
+> 
+>```csharp
+> public class LongOpService
+>{
+>    [WampProcedure("com.myapp.longop")]
+>    [WampProgressiveResultProcedure]
+>    public async Task<int> LongOp(int n, IProgress<int> progress)
+>    {
+>	    // ...
+>    }
+> }
+>```
+
+Then register it to the realm regularly:
+```csharp
+public async Task Run()
+{
+    DefaultWampChannelFactory factory = new DefaultWampChannelFactory();
+
+    IWampChannel channel = factory.CreateJsonChannel("ws://localhost:8080/ws", "realm1");
+
+    await channel.Open();
+
+    ILongOpService service = new LongOpService();
+
+    IAsyncDisposable disposable = 
+        await channel.RealmProxy.Services.RegisterCallee(service);
+
+    Console.WriteLine("Registered LongOpService");
+}
+```
+
+>Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/progress) AutobahnJS sample
+
 
 ### Raw callee
 
