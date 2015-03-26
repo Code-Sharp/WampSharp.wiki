@@ -72,7 +72,7 @@ namespace MyNamespace
 
                 IWampHostedRealm realm = host.RealmContainer.GetRealmByName("realm1");
 
-                Task registrationTask = realm.Services.RegisterCallee(instance);
+                Task<IAsyncDisposable> registrationTask = realm.Services.RegisterCallee(instance);
                 // await registrationTask;
                 registrationTask.Wait();
 
@@ -145,7 +145,7 @@ namespace MyNamespace
 
             IWampRealmProxy realm = channel.RealmProxy;
 
-            Task registrationTask = realm.Services.RegisterCallee(instance);
+            Task<IAsyncDisposable> registrationTask = realm.Services.RegisterCallee(instance);
             // await registrationTask;
             registrationTask.Wait();
 
@@ -345,7 +345,7 @@ namespace MyNamespace
 
             RegisterOptions registerOptions = new RegisterOptions();
 
-            Task registrationTask = realm.RpcCatalog.Register(operation, registerOptions);
+            Task<IAsyncDisposable> registrationTask = realm.RpcCatalog.Register(operation, registerOptions);
             // await registrationTask;
             registrationTask.Wait();
 
