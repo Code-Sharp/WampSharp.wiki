@@ -66,7 +66,22 @@ public class MultivaluedResultService
 
 ### Progressive callee
 
-In order to use progressive calls as a Callee, create a service with that implements an interface with the same kind of signature. In order to report progress, call the progress Report method. Example:
+In order to use progressive calls as a Callee, declare in your callee service a [WampProcedure] method having a [WampProgressiveCall] attribute and a IProgress&lt;T&gt; as the last parameter.
+> Note that the method return type should be Task&lt;T&gt; where this is the same T as in the IProgress&lt;T&gt; of the last parameter.
+ 
+Example:
+
+```csharp
+public interface ILongOpService
+{
+    [WampProcedure("com.myapp.longop")]
+    [WampProgressiveResultProcedure]
+    Task<int> LongOp(int n, IProgress<int> progress);
+}
+```
+
+create a service with that implements that interface.
+In order to report progress, call the progress Report method. Example:
 
 ```csharp
 public class LongOpService : ILongOpService
