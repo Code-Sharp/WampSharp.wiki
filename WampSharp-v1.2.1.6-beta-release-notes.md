@@ -1,6 +1,3 @@
-WampSharp v1.2.1.6-beta release notes
-=================================
-
 **Contents**
 
 1. [Api changes](#api-changes)
