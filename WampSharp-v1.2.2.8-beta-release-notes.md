@@ -29,7 +29,7 @@ WampSharp.Default.dll has been split up into a couple of libraries. This allows 
 * WampSharp.NewtonsoftMsgpack - This NuGet package contains WampSharp support for MsgPack serialization using [Newtonsoft.Msgpack](https://github.com/Code-Sharp/Newtonsoft.Msgpack) (which internally uses [msgpack-cli](http://cli.msgpack.org/) and [Newtonsoft Json](http://www.newtonsoft.com/json))
 * WampSharp.WebSocket4Net - This NuGet package contains WampSharp implementation of a WebSocket client using [WebSocket4Net](https://github.com/kerryjiang/WebSocket4Net).
 
-In addition the following packages exists:
+In addition the following packages exist:
 
 * WampSharp.Default.Client - adds DefaultWampChannelFactory which uses WampSharp.WebSocket4Net, WampSharp.NewtonsoftJson and WampSharp.NewtonsoftMsgpack
 * WampSharp.Default.Router - adds DefaultWampHost which uses WampSharp.Fleck, WampSharp.NewtonsoftJson and WampSharp.NewtonsoftMsgpack.
