@@ -86,4 +86,4 @@ public async Task Run()
 }
 ```
 
->Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/authentication/ticket) AutobahnJS sample
+>Note:  The sample is based on [this](https://github.com/crossbario/crossbarexamples/tree/master/authenticate/ticket) AutobahnJS sample
