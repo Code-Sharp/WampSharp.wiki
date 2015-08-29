@@ -49,7 +49,7 @@ host.RegisterTransport(new SignalRTransport(signalRAddress),
 host.Open();
 ```
 
-After that, you consume the roles your in interested in as described in the getting started tutorials:
+After that, you consume the roles you are interested in as described in the getting started tutorials:
 * [[Getting Started with Callee]]
 * [[Getting Started with Caller]]
 * [[Getting Started with Subscriber]]
