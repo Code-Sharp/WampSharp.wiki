@@ -179,7 +179,7 @@ public async Task Run()
 }
 ```
 
->Note:  The samples are based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/progress) AutobahnJS sample
+>Note:  The samples are based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/rpc/progress) AutobahnJS sample
 
 #### Caller identification
 
@@ -261,7 +261,7 @@ public class SquareService
 
 ```
 
-> Note: The samples are based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/rpc/options) AutobahnJS sample
+> Note: The samples are based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/rpc/options) AutobahnJS sample
 
 
 #### WampInvocationContext
@@ -459,7 +459,7 @@ public static async Task Run()
 
 ```
 
->Note:  The samples are based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/pubsub/complex) AutobahnJS sample, but are a bit different (WampSharp doesn't support publishing both positional arguments and keyword arguments with this feature)
+>Note:  The samples are based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/pubsub/complex) AutobahnJS sample, but are a bit different (WampSharp doesn't support publishing both positional arguments and keyword arguments with this feature)
 
 #### WampEventContext
 
@@ -481,7 +481,7 @@ public class MySubscriber
 }
 ```
 
->Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/basic/pubsub/options) AutobahnJS sample.
+>Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/pubsub/options) AutobahnJS sample.
 
 #### Registration customization
 
@@ -638,7 +638,7 @@ public async Task Run()
 }
 ```
 
->Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/master/examples/twisted/wamp/authentication/ticket) AutobahnJS sample
+>Note:  The sample is based on [this](https://github.com/crossbario/crossbarexamples/tree/master/authenticate/ticket) AutobahnJS sample
 
 ### Internal Changes
 
