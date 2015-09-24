@@ -20,48 +20,48 @@ public class MyAuthenticatorFactory : IWampSessionAuthenticatorFactory
     public IWampSessionAuthenticator GetSessionAuthenticator
         (WampPendingClientDetails details,
          IWampSessionAuthenticator transportAuthenticator)
+    {
+        HelloDetails helloDetails = details.HelloDetails;
+
+        if (helloDetails.AuthenticationMethods?.Contains("wampcra") != true)
         {
-            HelloDetails helloDetails = details.HelloDetails;
-
-            if (helloDetails.AuthenticationMethods?.Contains("wampcra") != true)
-            {
-                throw new WampAuthenticationException("supports only 'wampcra' authentication");
-            }
-
-            string user = helloDetails.AuthenticationId;
-
-            Func<IWampSessionAuthenticator> authenticatorFactory;
-
-            if (user == null ||
-                !mUserToAuthenticatorFactory.TryGetValue(user, out authenticatorFactory))
-            {
-                throw new WampAuthenticationException
-                    ($"no user with authid '{user}' in user database");
-            }
-
-            return authenticatorFactory();
+            throw new WampAuthenticationException("supports only 'wampcra' authentication");
         }
+
+        string user = helloDetails.AuthenticationId;
+
+        Func<IWampSessionAuthenticator> authenticatorFactory;
+
+        if (user == null ||
+            !mUserToAuthenticatorFactory.TryGetValue(user, out authenticatorFactory))
+        {
+            throw new WampAuthenticationException
+                ($"no user with authid '{user}' in user database");
+        }
+
+        return authenticatorFactory();
+    }
 }
 
 public class PeterWampCraAuthenticator : WampCraSessionAuthenticator
 {
     public PeterWampCraAuthenticator() : base("peter")
+    {
+        this.CraChallengeDetails =
+            new WampCraChallengeDetails(salt: "salt123",
+                                        iterations: 100,
+                                        keyLen: 16);
+
+        this.Authorizer = new FrontendStaticAuthorizer();
+
+        this.WelcomeDetails = new WelcomeDetails()
         {
-            this.CraChallengeDetails =
-                new WampCraChallengeDetails(salt: "salt123",
-                                            iterations: 100,
-                                            keyLen: 16);
+            AuthenticationRole = "frontend",
+            AuthenticationProvider = "hardcoded"
+        };
 
-            this.Authorizer = new FrontendStaticAuthorizer();
-
-            this.WelcomeDetails = new WelcomeDetails()
-            {
-                AuthenticationRole = "frontend",
-                AuthenticationProvider = "hardcoded"
-            };
-
-            AuthenticationChallenge = Guid.NewGuid().ToString();
-        }
+        AuthenticationChallenge = Guid.NewGuid().ToString();
+    }
 
     public override string AuthenticationChallenge { get; }
 
@@ -71,17 +71,17 @@ public class PeterWampCraAuthenticator : WampCraSessionAuthenticator
 public class JoeWampCraAuthenticator : WampCraSessionAuthenticator
 {
     public JoeWampCraAuthenticator() : base("joe")
+    {
+        this.Authorizer = new FrontendStaticAuthorizer();
+
+        this.WelcomeDetails = new WelcomeDetails()
         {
-            this.Authorizer = new FrontendStaticAuthorizer();
+            AuthenticationRole = "frontend",
+            AuthenticationProvider = "hardcoded"
+        };
 
-            this.WelcomeDetails = new WelcomeDetails()
-            {
-                AuthenticationRole = "frontend",
-                AuthenticationProvider = "hardcoded"
-            };
-
-            AuthenticationChallenge = Guid.NewGuid().ToString();
-        }
+        AuthenticationChallenge = Guid.NewGuid().ToString();
+    }
 
     public override string AuthenticationChallenge { get; }
 
@@ -95,10 +95,10 @@ public class FrontendStaticAuthorizer : IWampAuthorizer
     public bool CanCall(CallOptions options, string procedure) => procedure == "com.example.add2";
 
     public bool CanPublish(PublishOptions options, string topicUri)
-        {
-            return (topicUri.StartsWith("com.example.") && topicUri != "com.example.topic2") ||
-                   topicUri == "com.foobar.topic1";
-        }
+    {
+        return (topicUri.StartsWith("com.example.") && topicUri != "com.example.topic2") ||
+               topicUri == "com.foobar.topic1";
+    }
 
     public bool CanSubscribe(SubscribeOptions options, string topicUri) => false;
 }
@@ -106,43 +106,43 @@ public class FrontendStaticAuthorizer : IWampAuthorizer
 internal class Program
 {
     private static void Main(string[] args)
+    {
+        DefaultWampAuthenticationHost host =
+            new DefaultWampAuthenticationHost("ws://127.0.0.1:8080/ws",
+                                              new MyAuthenticatorFactory());
+
+
+        IWampHostedRealm realm =
+            host.RealmContainer.GetRealmByName("realm1");
+
+        string[] topics = new[]
         {
-            DefaultWampAuthenticationHost host =
-                new DefaultWampAuthenticationHost("ws://127.0.0.1:8080/ws",
-                                                  new MyAuthenticatorFactory());
+            "com.example.topic1",
+            "com.foobar.topic1",
+            "com.foobar.topic2"
+        };
 
+        foreach (string topic in topics)
+        {
+            string currentTopic = topic;
 
-            IWampHostedRealm realm =
-                host.RealmContainer.GetRealmByName("realm1");
-
-            string[] topics = new[]
-            {
-                "com.example.topic1",
-                "com.foobar.topic1",
-                "com.foobar.topic2"
-            };
-
-            foreach (string topic in topics)
-            {
-                string currentTopic = topic;
-
-                realm.Services.GetSubject<string>(topic).Subscribe
-                    (x => Console.WriteLine("event received on {0}: {1}", currentTopic, x));
-            }
-
-            realm.Services.RegisterCallee(new Add2Service()).Wait();
-
-            host.Open();
-
-            Console.ReadLine();
+            realm.Services.GetSubject<string>(topic).Subscribe
+                (x => Console.WriteLine("event received on {0}: {1}", currentTopic, x));
         }
+
+        realm.Services.RegisterCallee(new Add2Service()).Wait();
+
+        host.Open();
+
+        Console.ReadLine();
+    }
 
     public class Add2Service : IAdd2Service
     {
         public int Add2(int x, int y)
-            {
-                return (x + y);
-            }
+        {
+            return (x + y);
+        }
     }
 
     public interface IAdd2Service
@@ -169,17 +169,17 @@ In order to instantiate WampCraUserDbAuthenticationFactory, two mechanisms need 
 public class MyHardcodedCraAuthenticationProvider : IWampCraAuthenticationProvider
 {
     public WampCraAuthenticationRole GetRoleByName(string realm, string role)
+    {
+        if (role == "frontend")
         {
-            if (role == "frontend")
+            return new WampCraAuthenticationRole()
             {
-                return new WampCraAuthenticationRole()
-                {
-                    Authorizer = new FrontendStaticAuthorizer()
-                };
-            }
-
-            return null;
+                Authorizer = new FrontendStaticAuthorizer()
+            };
         }
+
+        return null;
+    }
 
     public string ProviderName => "hardcoded";
 }
@@ -204,16 +204,16 @@ public class MyUserDb : IWampCraUserDb
         };
 
     public WampCraUser GetUserById(string authenticationId)
+    {
+        WampCraUser user;
+
+        if (mUserIdToDetails.TryGetValue(authenticationId, out user))
         {
-            WampCraUser user;
-
-            if (mUserIdToDetails.TryGetValue(authenticationId, out user))
-            {
-                return user;
-            }
-
-            return null;
+            return user;
         }
+
+        return null;
+    }
 }
 
 public class FrontendStaticAuthorizer : IWampAuthorizer
@@ -223,10 +223,10 @@ public class FrontendStaticAuthorizer : IWampAuthorizer
     public bool CanCall(CallOptions options, string procedure) => procedure == "com.example.add2";
 
     public bool CanPublish(PublishOptions options, string topicUri)
-        {
-            return (topicUri.StartsWith("com.example.") && topicUri != "com.example.topic2") ||
-                   topicUri == "com.foobar.topic1";
-        }
+    {
+        return (topicUri.StartsWith("com.example.") && topicUri != "com.example.topic2") ||
+               topicUri == "com.foobar.topic1";
+    }
 
     public bool CanSubscribe(SubscribeOptions options, string topicUri) => false;
 }
@@ -234,38 +234,38 @@ public class FrontendStaticAuthorizer : IWampAuthorizer
 internal class Program
 {
     private static void Main(string[] args)
+    {
+        DefaultWampAuthenticationHost host =
+            new DefaultWampAuthenticationHost("ws://127.0.0.1:8080/ws",
+                                              new WampCraUserDbAuthenticationFactory
+                                                  (new MyHardcodedCraAuthenticationProvider(),
+                                                   new MyUserDb()));
+
+
+        IWampHostedRealm realm =
+            host.RealmContainer.GetRealmByName("realm1");
+
+        string[] topics = new[]
         {
-            DefaultWampAuthenticationHost host =
-                new DefaultWampAuthenticationHost("ws://127.0.0.1:8080/ws",
-                                                  new WampCraUserDbAuthenticationFactory
-                                                      (new MyHardcodedCraAuthenticationProvider(),
-                                                       new MyUserDb()));
+            "com.example.topic1",
+            "com.foobar.topic1",
+            "com.foobar.topic2"
+        };
 
+        foreach (string topic in topics)
+        {
+            string currentTopic = topic;
 
-            IWampHostedRealm realm =
-                host.RealmContainer.GetRealmByName("realm1");
-
-            string[] topics = new[]
-            {
-                "com.example.topic1",
-                "com.foobar.topic1",
-                "com.foobar.topic2"
-            };
-
-            foreach (string topic in topics)
-            {
-                string currentTopic = topic;
-
-                realm.Services.GetSubject<string>(topic).Subscribe
-                    (x => Console.WriteLine("event received on {0}: {1}", currentTopic, x));
-            }
-
-            realm.Services.RegisterCallee(new Add2Service()).Wait();
-
-            host.Open();
-
-            Console.ReadLine();
+            realm.Services.GetSubject<string>(topic).Subscribe
+                (x => Console.WriteLine("event received on {0}: {1}", currentTopic, x));
         }
+
+        realm.Services.RegisterCallee(new Add2Service()).Wait();
+
+        host.Open();
+
+        Console.ReadLine();
+    }
 
     public class Add2Service : IAdd2Service
     {
@@ -297,38 +297,38 @@ public class MyAuthenticationProvider : WampCraStaticAuthenticationProvider
 {
     public MyAuthenticationProvider() :
         base(new Dictionary<string, IDictionary<string, WampCraAuthenticationRole>>()
+    {
+        ["realm1"] = new Dictionary<string, WampCraAuthenticationRole>()
         {
-            ["realm1"] = new Dictionary<string, WampCraAuthenticationRole>()
+            ["frontend"] = new WampCraAuthenticationRole
             {
-                ["frontend"] = new WampCraAuthenticationRole
+                Authorizer = new WampCraStaticAuthorizer(new List<WampCraUriPermissions>
                 {
-                    Authorizer = new WampCraStaticAuthorizer(new List<WampCraUriPermissions>
+                    new WampCraUriPermissions
                     {
-                        new WampCraUriPermissions
-                        {
-                            Uri = "com.example.add2",
-                            CanCall = true
-                        },
-                        new WampCraUriPermissions
-                        {
-                            Uri = "com.example.",
-                            Prefixed = true,
-                            CanPublish = true
-                        },
-                        new WampCraUriPermissions
-                        {
-                            Uri = "com.example.topic2",
-                            CanPublish = false
-                        },
-                        new WampCraUriPermissions
-                        {
-                            Uri = "com.foobar.topic1",
-                            CanPublish = true
-                        },
-                    })
-                }
+                        Uri = "com.example.add2",
+                        CanCall = true
+                    },
+                    new WampCraUriPermissions
+                    {
+                        Uri = "com.example.",
+                        Prefixed = true,
+                        CanPublish = true
+                    },
+                    new WampCraUriPermissions
+                    {
+                        Uri = "com.example.topic2",
+                        CanPublish = false
+                    },
+                    new WampCraUriPermissions
+                    {
+                        Uri = "com.foobar.topic1",
+                        CanPublish = true
+                    },
+                })
             }
-        })
+        }
+    })
     {
     }
 }
