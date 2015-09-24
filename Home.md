@@ -10,7 +10,7 @@ WampSharp is a .NET open source implementation of WAMP which allows you to write
 * [[Getting started with Caller]]
 * [[Getting started with Subscriber]]
 * [[Getting started with Publisher]]
-* [[Client side Authentication]]
+* [[Client side authentication]]
 
 ####Documentation
 

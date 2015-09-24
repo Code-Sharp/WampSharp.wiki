@@ -283,11 +283,11 @@ internal class Program
 }
 ```
 
-### WampCraStaticUserDb and WampStaticAuthenticationProvider
+#### WampCraStaticUserDb and WampStaticAuthenticationProvider
 
 There exists predefined implementations for  IWampCraUserDb, IWampAuthenticationProvider and IWampAuthorizer named WampCraStaticUserDb, WampStaticAuthenticationProvider and WampStaticAuthorizer that use predefined static data.
 
-#### Example
+##### Example
 
 
 >Note: this sample is based on [this crossbar.io sample](https://github.com/crossbario/crossbarexamples/tree/master/authenticate/wampcra).
