@@ -146,7 +146,7 @@ public class FrontendStaticAuthorizer : IWampAuthorizer
 }
 ```
 
-After that we register create a WampAuthenticationHost and pass to it an instance of our MyAuthenticatorFactory:
+After that we create a WampAuthenticationHost and pass to it an instance of our MyAuthenticatorFactory:
 
 ```csharp
 public class Program
