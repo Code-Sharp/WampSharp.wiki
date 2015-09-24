@@ -1,4 +1,4 @@
-####Authentication
+####Client-side authentication
 
 Client-side authentication is supported. In order to use client authentication, you need to implement an interface named IWampClientAuthenticator. Then, pass it to CreateChannel/CreateJsonChannel/CreateMsgpackChannel overloads of DefaultChannelFactory.
 In IWampClientAuthenticator we supply the supported authentication methods and the authenticationid, these are passed in the HELLO message to the router (as details.authmethods, details.authid). We also implement Authenticate method, which sends an AUTHENTICATE message to the router upon CHALLENGE.
@@ -23,10 +23,10 @@ public class TicketAuthenticator : IWampClientAuthenticator
         if (authmethod == "ticket")
         {
             Console.WriteLine("authenticating via '" + authmethod + "'");
-            
-            AuthenticationResponse result = 
+
+            AuthenticationResponse result =
                 new AuthenticationResponse {Signature = mTickets[User]};
-            
+
             return result;
         }
         else
@@ -61,19 +61,19 @@ public async Task Run()
     DefaultWampChannelFactory channelFactory = new DefaultWampChannelFactory();
 
     IWampClientAuthenticator authenticator = new TicketAuthenticator();
-    
+
     IWampChannel channel =
         channelFactory.CreateJsonChannel("ws://127.0.0.1:8080/ws",
             "realm1",
             authenticator);
-    
+
     IWampRealmProxy realmProxy = channel.RealmProxy;
 
     await channel.Open();
 
     // Call a rpc for example
     ITimeService proxy = realmProxy.Services.GetCalleeProxy<ITimeService>();
-    
+
     try
     {
         string now = await proxy.Now();
@@ -86,4 +86,4 @@ public async Task Run()
 }
 ```
 
->Note:  The sample is based on [this](https://github.com/crossbario/crossbarexamples/tree/master/authenticate/ticket) AutobahnJS sample
+>Note:  The sample is based on [this](https://github.com/tavendo/AutobahnPython/tree/v0.10.3/examples/twisted/wamp/authentication/ticket) AutobahnJS sample
