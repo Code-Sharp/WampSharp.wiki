@@ -159,20 +159,20 @@ WampCraUserDbAuthenticationFactory is a predefined implementation of IWampSessio
 
 In order to instantiate WampCraUserDbAuthenticationFactory, two mechanisms need to be provided:
 
- * IWampCraAuthenticationProvider - an interface that provides roles - these are objects that have a role name and a IWampAuthorizer.
+ * IWampAuthenticationProvider - an interface that provides roles - these are objects that have a role name and a IWampAuthorizer.
  * IWampCraUserDb - an interface that retrieves a WampCraUser by its authenticationId - this is an object that contains WampCra user details (role, secret and other WAMP CRA parameters).
 
 #####Example
 >Note: this sample is based on [this crossbar.io sample](https://github.com/crossbario/crossbarexamples/tree/master/authenticate/wampcra).
 
 ```csharp
-public class MyHardcodedCraAuthenticationProvider : IWampCraAuthenticationProvider
+public class MyHardcodedCraAuthenticationProvider : IWampAuthenticationProvider
 {
-    public WampCraAuthenticationRole GetRoleByName(string realm, string role)
+    public WampAuthenticationRole GetRoleByName(string realm, string role)
     {
         if (role == "frontend")
         {
-            return new WampCraAuthenticationRole()
+            return new WampAuthenticationRole()
             {
                 Authorizer = new FrontendStaticAuthorizer()
             };
@@ -283,9 +283,9 @@ internal class Program
 }
 ```
 
-### WampCraStaticUserDb and WampCraStaticAuthenticationProvider
+### WampCraStaticUserDb and WampStaticAuthenticationProvider
 
-There exists predefined implementations for  IWampCraUserDb, IWampCraAuthenticationProvider and IWampAuthorizer named WampCraStaticUserDb, WampCraStaticAuthenticationProvider and WampCraStaticAuthorizer that use predefined static data.
+There exists predefined implementations for  IWampCraUserDb, IWampAuthenticationProvider and IWampAuthorizer named WampCraStaticUserDb, WampStaticAuthenticationProvider and WampStaticAuthorizer that use predefined static data.
 
 #### Example
 
@@ -293,34 +293,34 @@ There exists predefined implementations for  IWampCraUserDb, IWampCraAuthenticat
 >Note: this sample is based on [this crossbar.io sample](https://github.com/crossbario/crossbarexamples/tree/master/authenticate/wampcra).
 
 ```csharp
-public class MyAuthenticationProvider : WampCraStaticAuthenticationProvider
+public class MyAuthenticationProvider : WampStaticAuthenticationProvider
 {
     public MyAuthenticationProvider() :
-        base(new Dictionary<string, IDictionary<string, WampCraAuthenticationRole>>()
+        base(new Dictionary<string, IDictionary<string, WampAuthenticationRole>>()
     {
-        ["realm1"] = new Dictionary<string, WampCraAuthenticationRole>()
+        ["realm1"] = new Dictionary<string, WampAuthenticationRole>()
         {
-            ["frontend"] = new WampCraAuthenticationRole
+            ["frontend"] = new WampAuthenticationRole
             {
-                Authorizer = new WampCraStaticAuthorizer(new List<WampCraUriPermissions>
+                Authorizer = new WampStaticAuthorizer(new List<WampUriPermissions>
                 {
-                    new WampCraUriPermissions
+                    new WampUriPermissions
                     {
                         Uri = "com.example.add2",
                         CanCall = true
                     },
-                    new WampCraUriPermissions
+                    new WampUriPermissions
                     {
                         Uri = "com.example.",
                         Prefixed = true,
                         CanPublish = true
                     },
-                    new WampCraUriPermissions
+                    new WampUriPermissions
                     {
                         Uri = "com.example.topic2",
                         CanPublish = false
                     },
-                    new WampCraUriPermissions
+                    new WampUriPermissions
                     {
                         Uri = "com.foobar.topic1",
                         CanPublish = true
