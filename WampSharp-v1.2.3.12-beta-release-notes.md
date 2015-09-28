@@ -85,6 +85,8 @@ host.RegisterTransport(transport,
 The RawSocket rewrite, made it easier to use the same codebase in order to implement a RawSocket client transport. In order to obtain a RawSocket IWampChannel, you can use the fluent syntax api:
 
 ```csharp
+IWampChannelFactory factory = new WampChannelFactory();
+
 IWampChannel channel =
     factory.ConnectToRealm("realm1")
            .RawSocketTransport("127.0.0.1", 8080)
@@ -94,6 +96,8 @@ IWampChannel channel =
 ```
 This fluent-api allows some RawSocket customization features:
 ```csharp
+IWampChannelFactory factory = new WampChannelFactory();
+
 IWampChannel channel =
     factory.ConnectToRealm("realm1")
            .RawSocketTransport("127.0.0.1", 8080)
@@ -111,6 +115,28 @@ IWampChannel channel =
 
 ### Bug fixes
 
-####Meta-api descriptor service
+#### Uri verification ([Issue #84](https://github.com/Code-Sharp/WampSharp/issues/84))
+
+This is related to [the corresponding part of the spec](https://github.com/wamp-proto/wamp-proto/blob/master/spec/basic.md#user-content-uris) which discusses valid uris. From this version, WampSharp router verifies that uris are valid as in the spec. The default behavior is loose/relaxed uri verification. You can change that behavior by passing a IWampUriValidator to the WampHost constructor. For example:
+
+```csharp
+WampHost host =
+    new DefaultWampHost("ws://127.0.0.1:8080/ws",
+                        uriValidator: new StrictUriValidator());
+
+host.Open();
+```
+
+You can also implement yourself IWampUriValidator in order to define yourself what uris are valid. (Your implementation should be a subset of the loose/relaxed uri definition, but this isn't forced)
+
+#### StackOverflowException ([Issue #92](https://github.com/Code-Sharp/WampSharp/issues/92))
+
+It turns out that using the WampSharp router resulted sometimes in a StackOverflowException. The reason for this is related to Reactive Extensions implementation of the Merge operator which uses recursion.. WampSharp used the Merge operator as a queue mechanism for sending messages serially per client. When a large number of messages was gathered for a client and then a client suddenly disconnected, this resulted in a large recursion stack which resulted in a StackOverflowException. It turns out that this is a [known rx issue](https://github.com/Reactive-Extensions/Rx.NET/issues/19).
+
+In order to solve this issue, WampSharp's queue mechanism was replaced with a [different implementation (Ix-Async based)](https://github.com/Code-Sharp/WampSharp/commit/e476bb9a63c4198bbf763ab9ecd0e55593901a7b).
+
+#### Stress issues ([#91](https://github.com/Code-Sharp/WampSharp/issues/91) [#93](https://github.com/Code-Sharp/WampSharp/issues/93) and [others](https://github.com/nj4x/WampSharpTests))
+
+Thanks to [@nj4x](https://github.com/nj4x/) another couple of multi-threaded issues related to high stress issues were detected and fixed.
 
 > Written with [StackEdit](https://stackedit.io/).
