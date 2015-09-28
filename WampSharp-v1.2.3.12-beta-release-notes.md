@@ -5,8 +5,10 @@
     * [WampChannelFactory fluent syntax](#wampchannelfactory-fluent-syntax)
     * [RawSocket rewrite](#rawsocket-rewrite)
     * [Meta-api descriptor service](#meta-api-descriptor-service)
-2. [Internal changes](#internal-changes)
-	* [Bug fixes](#bug-fixes)
+2. [Bug fixes](#bug-fixes)
+	* [Uri verification (Issue #84)](#uri-verification-issue-84)
+	* [StackOverflowException (Issue #92)](#stackoverflowexception-issue-92)
+	* [Stress issues](#stress-issues-91-93-and-others)
 
 ### New features
 
@@ -82,7 +84,7 @@ host.RegisterTransport(transport,
 
 #####RawSocket client transport
 
-The RawSocket rewrite, made it easier to use the same codebase in order to implement a RawSocket client transport. In order to obtain a RawSocket IWampChannel, you can use the fluent syntax api:
+The RawSocket rewrite made it easier to use the same codebase in order to implement a RawSocket client transport. In order to obtain a RawSocket IWampChannel, you can use the fluent syntax api:
 
 ```csharp
 IWampChannelFactory factory = new WampChannelFactory();
