@@ -1,0 +1,1 @@
+Documentation has moved to [its own repository](https://github.com/Code-Sharp/WampSharp-docs).
